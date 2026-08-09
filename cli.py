@@ -103,7 +103,7 @@ def main() -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
-        pass
+        pass  # non-reconfigurable stream (e.g. a pipe wrapper) — best effort
     parser = argparse.ArgumentParser(description="Toronto restaurant discovery (V1)")
     parser.add_argument("query", help="free-text ask, e.g. 'cozy Italian for a date'")
     parser.add_argument("--area", help="neighborhood to bias toward, e.g. Ossington")
