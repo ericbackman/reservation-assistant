@@ -54,7 +54,9 @@ def rank_options(
 ) -> list[RankedOption]:
     """Score and sort candidates. Best option first.
 
-    TODO(eric): Replace the placeholder below with your real scoring logic.
+    CUSTOMIZATION POINT. The shipped scoring is deliberately naive — what makes
+    one good restaurant beat another is taste, and a default here would just be
+    someone else's. Replace it with scoring that reflects yours.
     A reasonable shape (feel free to diverge):
 
         scored = []

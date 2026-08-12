@@ -55,8 +55,10 @@ def should_notify(
     Return True to fire the notifier. The caller records slot.key() into
     `already_notified` when you do, so the next poll won't re-ping the same table.
 
-    TODO(eric): tune this to how your family actually wants to be interrupted.
-    The placeholder below = dedup + inside the requested window.
+    CUSTOMIZATION POINT. This is deliberately left simple — how loudly a tool may
+    interrupt someone is a household policy, not a default worth guessing. Tune it
+    to how the people being notified actually want to be interrupted.
+    The shipped behaviour = dedup + inside the requested window.
     """
     if slot.key() in already_notified:
         return False
