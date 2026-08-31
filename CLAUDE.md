@@ -4,10 +4,10 @@ A Toronto restaurant **reservation concierge** for Eric's family. A family membe
 describes what they want in plain language; the agent returns ranked, explainable
 restaurant options with booking links.
 
-## Status: V1 — discovery only
+## Status: V1: discovery only
 
 V1 **finds and recommends**; it does not book. The booking hand-off is a link.
-Booking (Resy/OpenTable) is V2 and carries Terms-of-Service / account-ban risk —
+Booking (Resy/OpenTable) is V2 and carries Terms-of-Service / account-ban risk:
 see the docstrings in `src/reservation_assistant/providers/resy.py` and
 `opentable.py` before enabling those providers.
 
@@ -36,7 +36,7 @@ V2 — human-in-the-loop (watch.py):
   it's what keeps the tool on the clean side of platform ToS + reservation law.
 ```
 
-The engine depends only on the `ReservationProvider` interface — adding a
+The engine depends only on the `ReservationProvider` interface: adding a
 platform is a new subclass, never a rewrite.
 
 ## Setup
@@ -55,11 +55,11 @@ python cli.py "best ramen in Toronto" --open-now --json
 
 ## The three human-owned decisions
 
-1. **`src/reservation_assistant/ranking.py`** — how options get scored. Encodes
+1. **`src/reservation_assistant/ranking.py`.** How options get scored. Encodes
    what the family values when good spots tie (rating vs price-fit vs novelty).
-2. **`config/preferences.toronto.json`** — the family's standing taste (cuisines,
+2. **`config/preferences.toronto.json`.** The family's standing taste (cuisines,
    areas, price ceiling, the reservation name). Fill the `TODO` markers.
-3. **`src/reservation_assistant/watch.py` → `should_notify()`** (V2) — when an
+3. **`src/reservation_assistant/watch.py` → `should_notify()`** (V2): when an
    open table is actually worth pinging a human about (dedup, time window, quiet
    hours, prime-time-only). Tunes how the monitor interrupts your family.
 
