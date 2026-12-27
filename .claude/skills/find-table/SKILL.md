@@ -28,8 +28,12 @@ preference profile (`config/preferences.toronto.json`).
 From the project root, run (PowerShell):
 
 ```powershell
-python cli.py "<query>" --area "<area>" --cuisine "<cuisine>" --price-max <1-4> --min-rating <float> --party <n> --json
+python cli.py '<query>' --area '<area>' --cuisine '<cuisine>' --price-max <1-4> --min-rating <float> --party <n> --json
 ```
+
+Keep the single quotes. In double quotes PowerShell reads `$` as code, so "under $50"
+loses the price and `$(...)` would run. Inside the quotes, write every apostrophe,
+straight or curly, as two straight ones (`Terroni''s`), and leave out double quotes.
 
 Only include flags you actually extracted. Use `--json` so you get structured
 results back to format. If you want the human-formatted version instead, drop

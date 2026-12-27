@@ -44,6 +44,22 @@ def test_price_ceiling_filters():
     assert "Budget Gem" in names, "$$ should survive price_max=2"
 
 
+class TwoBranches(ReservationProvider):
+    name = "two-branches"
+
+    def search(self, request):
+        return [
+            Restaurant(name="Pai", source="fake", address="1 Closed St", open_now=False),
+            Restaurant(name="Pai", source="fake", address="2 Open St", open_now=True),
+        ]
+
+
+def test_a_closed_branch_does_not_hide_an_open_one():
+    req = ReservationRequest(query="thai", open_now=True, limit=10)
+    opts = find_options(req, providers=[TwoBranches()])
+    assert [o.restaurant.address for o in opts] == ["2 Open St"], "the open branch was lost"
+
+
 def test_limit_respected():
     req = ReservationRequest(query="dinner", limit=2)
     opts = find_options(req, providers=[FakeProvider()])
