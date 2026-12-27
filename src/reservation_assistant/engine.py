@@ -38,11 +38,12 @@ def find_options(
 
     # Fan out across providers and pool the candidates. V1 has one provider, but
     # de-duping by name keeps this honest once Resy + OpenTable both contribute.
+    # Filter first: a closed branch must not stand in for an open one of the same name.
     pooled: dict[str, Restaurant] = {}
     for provider in active:
         for r in provider.search(request):
-            pooled.setdefault(r.name.lower(), r)
+            if _passes_hard_filters(r, request):
+                pooled.setdefault(r.name.lower(), r)
 
-    candidates = [r for r in pooled.values() if _passes_hard_filters(r, request)]
-    ranked = rank_options(candidates, request, preferences)
+    ranked = rank_options(list(pooled.values()), request, preferences)
     return ranked[: request.limit]
